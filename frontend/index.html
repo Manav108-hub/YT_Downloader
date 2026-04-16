@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Audio Downloader</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #222;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 320px;
+    }
+
+    input, select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      background: #ff3c3c;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ff1f1f;
+    }
+
+    .spinner {
+      margin-top: 20px;
+      border: 4px solid #444;
+      border-top: 4px solid #ff3c3c;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      display: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎧 Audio Downloader</h2>
+
+  <input id="url" placeholder="Paste video URL here..." />
+
+  <select id="format">
+    <option value="mp3">MP3</option>
+    <option value="wav">WAV</option>
+  </select>
+
+  <button onclick="downloadAudio()">Download</button>
+
+  <div class="spinner" id="spinner"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+function downloadAudio() {
+  const url = document.getElementById("url").value;
+  const format = document.getElementById("format").value;
+
+  const spinner = document.getElementById("spinner");
+  const status = document.getElementById("status");
+
+  if (!url) {
+    alert("Please enter a URL");
+    return;
+  }
+
+  // Show UI feedback
+  spinner.style.display = "block";
+  status.innerText = "Preparing download...";
+
+  const link = `http://127.0.0.1:8000/download?url=${encodeURIComponent(url)}&format=${format}`;
+
+  // Create invisible anchor → triggers download popup
+  const a = document.createElement("a");
+  a.href = link;
+  a.target = "_blank";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  // Fake delay to improve UX
+  setTimeout(() => {
+    spinner.style.display = "none";
+    status.innerText = "Download started ✅";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
